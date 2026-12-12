@@ -8,27 +8,46 @@ pipeline {
     }
 
     stages {
+
         stage('1. Checkout Code') {
             steps {
+                echo 'Checking out source code...'
                 checkout scm
             }
         }
 
-        stage('2. Check Python and Docker') {
+        stage('2. Application Build & Test') {
             steps {
-                bat 'python --version'
+                echo 'Checking Python version...'
+
+                bat '"C:\\Users\\Admin\\AppData\\Local\\Microsoft\\WindowsApps\\python.exe" --version'
+
+                echo 'Checking Docker version...'
+
                 bat 'docker --version'
             }
         }
 
-        stage('3. Build Docker Image') {
+        stage('3. Build & Tag Docker Image') {
             steps {
+                echo 'Building Docker image...'
+
                 bat "docker build -t ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER} ."
             }
         }
 
-        stage('4. Push Docker Image') {
+        stage('4. Check Docker Registry') {
             steps {
+                echo 'Checking local Docker Registry...'
+
+                bat 'curl.exe --fail http://localhost:5000/v2/'
+            }
+        }
+
+        stage('5. Push Image to Registry') {
+            steps {
+                echo 'Pushing Docker image to local registry...'
+
                 bat "docker push ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER}"
             }
         }
@@ -36,10 +55,18 @@ pipeline {
 
     post {
         success {
-            echo 'Pipeline completed successfully!'
+            echo '===================================='
+            echo 'PIPELINE EXECUTED SUCCESSFULLY!'
+            echo "Image: ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER}"
+            echo '===================================='
         }
+
         failure {
-            echo 'Pipeline failed! Check Console Output.'
+            echo 'PIPELINE FAILED! Check Console Output.'
+        }
+
+        always {
+            echo 'Jenkins pipeline execution completed.'
         }
     }
 }
