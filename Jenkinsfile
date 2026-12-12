@@ -5,6 +5,7 @@ pipeline {
     environment {
         REGISTRY = "localhost:5000"
         IMAGE_NAME = "abh-app"
+        PYTHON = "C:\\Python314\\python.exe"
     }
 
     stages {
@@ -20,7 +21,7 @@ pipeline {
             steps {
                 echo 'Checking Python version...'
 
-                bat '"C:\\Users\\Admin\\AppData\\Local\\Microsoft\\WindowsApps\\python.exe" --version'
+                bat '"C:\\Python314\\python.exe" --version'
 
                 echo 'Checking Docker version...'
 
@@ -55,14 +56,15 @@ pipeline {
 
     post {
         success {
-            echo '===================================='
+            echo '======================================'
             echo 'PIPELINE EXECUTED SUCCESSFULLY!'
             echo "Image: ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER}"
-            echo '===================================='
+            echo '======================================'
         }
 
         failure {
-            echo 'PIPELINE FAILED! Check Console Output.'
+            echo 'PIPELINE FAILED!'
+            echo 'Check Console Output for errors.'
         }
 
         always {
