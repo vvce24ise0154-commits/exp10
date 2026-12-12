@@ -16,7 +16,7 @@ pipeline {
 
         stage('2. Application Build & Test') {
             steps {
-                bat 'C:\Users\Admin\AppData\Local\Microsoft\WindowsApps\python.exe'
+                bat '"C:\\Users\\Admin\\AppData\\Local\\Microsoft\\WindowsApps\\python.exe" --version'
             }
         }
 
@@ -29,7 +29,7 @@ pipeline {
         stage('4. Push Image to Registry') {
             steps {
                 bat "docker push ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER}"
-                  }
+            }
         }
     }
 
