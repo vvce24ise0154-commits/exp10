@@ -46,7 +46,7 @@ pipeline {
 
         stage('5. Push Image to Registry') {
             steps {
-                echo 'Pushing Docker image to local registry...'
+                echo 'Pushing Docker image to registry...'
 
                 bat "docker push ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER}"
             }
