@@ -14,19 +14,20 @@ pipeline {
             }
         }
 
-        stage('2. Application Build & Test') {
+        stage('2. Check Python and Docker') {
             steps {
-                bat '"C:\\Users\\Admin\\AppData\\Local\\Microsoft\\WindowsApps\\python.exe" --version'
+                bat 'python --version'
+                bat 'docker --version'
             }
         }
 
-        stage('3. Build & Tag Docker Image') {
+        stage('3. Build Docker Image') {
             steps {
                 bat "docker build -t ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER} ."
             }
         }
 
-        stage('4. Push Image to Registry') {
+        stage('4. Push Docker Image') {
             steps {
                 bat "docker push ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER}"
             }
@@ -35,7 +36,10 @@ pipeline {
 
     post {
         success {
-            echo "Pipeline succeeded! Image ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER} is available locally and in the registry."
+            echo 'Pipeline completed successfully!'
+        }
+        failure {
+            echo 'Pipeline failed! Check Console Output.'
         }
     }
 }
