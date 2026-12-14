@@ -21,17 +21,17 @@ pipeline {
         stage('2. Application Build & Test') {
             steps {
                 echo 'Checking Python version...'
-                bat '"C:\\Python314\\python.exe" --version'
+                bat '"C:\\Users\\student\\AppData\\Local\\Programs\\Python\\Python313\\python.exe" --version'
 
                 echo 'Checking Docker version...'
-                bat '"C:\\Users\\Admin\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe" --version'
+                bat '"C:\\Program Files\\Docker\\Docker\\resources\\bin\\docker.exe" --version'
             }
         }
 
         stage('3. Build & Tag Docker Image') {
             steps {
                 echo 'Building Docker image...'
-                bat '"C:\\Users\\Admin\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe" build -t localhost:5000/abh-app:%BUILD_NUMBER% .'
+                bat '"C:\\Program Files\\Docker\\Docker\\resources\\bin\\docker.exe" build -t localhost:5000/abh-app:%BUILD_NUMBER% .'
             }
         }
 
@@ -45,7 +45,7 @@ pipeline {
         stage('5. Push Image to Registry') {
             steps {
                 echo 'Pushing Docker image...'
-                bat '"C:\\Users\\Admin\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe" push localhost:5000/abh-app:%BUILD_NUMBER%'
+                bat '"C:\\Program Files\\Docker\\Docker\\resources\\bin\\docker.exe" push localhost:5000/abh-app:%BUILD_NUMBER%'
             }
         }
     }
