@@ -45,7 +45,7 @@ pipeline {
         stage('5. Push Image to Registry') {
             steps {
                 echo 'Pushing Docker image...'
-                bat '"CC:\\Users\\Admin\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe" push localhost:5000/abh-app:%BUILD_NUMBER%'
+                bat '"C:\\Users\\Admin\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe" push localhost:5000/abh-app:%BUILD_NUMBER%'
             }
         }
     }
